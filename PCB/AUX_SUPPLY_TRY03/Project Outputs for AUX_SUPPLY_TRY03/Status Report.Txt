@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [AUX_SUPPLY_TRY03.PrjPcb]
+   Generated File[AUX_SUPPLY_PCB_03.TXT]
+   Generated File[AUX_SUPPLY_PCB_03.LDP]
+   Generated File[AUX_SUPPLY_PCB_03.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 18:25:40 On 22.12.2026

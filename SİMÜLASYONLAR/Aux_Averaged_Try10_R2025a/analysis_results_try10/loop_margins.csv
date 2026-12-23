@@ -1,0 +1,49 @@
+Case,Loop,Method,Crossing,Frequency_Hz,Margin,Unit,BandMax_Hz,Cut_RHP_Poles,ClosedStable
+CTR 0.5 | 325 V | 1 load,Flyback 5V,coupled averaged,gain,221.222395105496,56.6220624962094,deg,6500,1,1
+CTR 0.5 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,7.03666072791689,-76.964954209108,dB,6500,1,1
+CTR 0.5 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,43.1677064774823,-21.2601430658531,dB,6500,1,1
+CTR 0.5 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,5586.51897327125,28.7253281040603,dB,6500,1,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,local averaged,gain,37716.0446272598,4.22401671679802,deg,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,local sampled,gain,37782.0161810852,4.1676650764455,deg,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 3.3V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,local averaged,gain,24667.8552278455,5.52831710550657,deg,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,local sampled,gain,24803.3513028252,5.53960805837249,deg,50000,NaN,1
+CTR 0.5 | 325 V | 1 load,Buck 15V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Flyback 5V,coupled averaged,gain,481.634820363375,61.5426156273373,deg,6500,0,1
+CTR 1.25 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,7.03443419798487,-85.004359352401,dB,6500,0,1
+CTR 1.25 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,43.1809406987509,-29.2100120332067,dB,6500,0,1
+CTR 1.25 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,5586.32264065412,20.772532179017,dB,6500,0,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,local averaged,gain,37714.6589565169,4.2238812581956,deg,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,local sampled,gain,37780.6856560016,4.16753300391775,deg,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 3.3V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,local averaged,gain,24666.9877857632,5.52802412055638,deg,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,local sampled,gain,24802.4967660706,5.53931836213155,deg,50000,NaN,1
+CTR 1.25 | 325 V | 1 load,Buck 15V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 6 | 325 V | 1 load,Flyback 5V,coupled averaged,gain,1610.24647070698,63.1450403518191,deg,6500,0,1
+CTR 6 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,7.03329020096911,-98.6713433696676,dB,6500,0,1
+CTR 6 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,43.1879252171943,-42.830122282477,dB,6500,0,1
+CTR 6 | 325 V | 1 load,Flyback 5V,coupled averaged,phase,5586.2188491063,7.15087906315979,dB,6500,0,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 6 | 325 V | 1 load,Buck 15V,coupled averaged,no gain crossing in band,NaN,NaN,deg,6500,0,1
+CTR 6 | 325 V | 1 load,Buck 15V,coupled averaged,no phase crossing in band,NaN,NaN,dB,6500,0,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,local averaged,gain,37713.9276069444,4.22380976601431,deg,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,local sampled,gain,37779.9834141032,4.1674632984128,deg,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 3.3V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 15V,local averaged,gain,24666.5299394271,5.52786948373924,deg,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 15V,local averaged,no phase crossing in band,NaN,NaN,dB,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 15V,local sampled,gain,24802.045731923,5.53916545523029,deg,50000,NaN,1
+CTR 6 | 325 V | 1 load,Buck 15V,local sampled,no phase crossing in band,NaN,NaN,dB,50000,NaN,1

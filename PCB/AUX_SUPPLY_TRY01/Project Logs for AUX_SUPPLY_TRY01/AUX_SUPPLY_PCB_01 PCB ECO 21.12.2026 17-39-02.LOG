@@ -1,0 +1,26 @@
+Removed Pin From Net: NetName=Analog_GND Pin=C6-2
+Removed Pin From Net: NetName=Analog_GND Pin=C21-2
+Removed Pin From Net: NetName=Analog_GND Pin=C22-2
+Removed Pin From Net: NetName=Analog_GND Pin=C23-1
+Removed Pin From Net: NetName=Analog_GND Pin=C24-1
+Removed Pin From Net: NetName=Analog_GND Pin=IC4-7
+Removed Pin From Net: NetName=Analog_GND Pin=IC4-9
+Removed Pin From Net: NetName=Analog_GND Pin=J4-2
+Removed Pin From Net: NetName=Analog_GND Pin=L2-6
+Removed Pin From Net: NetName=Analog_GND Pin=R25-1
+Removed Pin From Net: NetName=Analog_GND Pin=R26-1
+Removed Pin From Net: NetName=Analog_GND Pin=R27-1
+Add Pin To Net: Unknown Pin: Pin X1-1
+Added Pin To Net: NetName=15V_GND Pin=C6-2
+Added Pin To Net: NetName=15V_GND Pin=C21-2
+Added Pin To Net: NetName=15V_GND Pin=C22-2
+Added Pin To Net: NetName=15V_GND Pin=C23-1
+Added Pin To Net: NetName=15V_GND Pin=C24-1
+Added Pin To Net: NetName=15V_GND Pin=J4-2
+Added Pin To Net: NetName=15V_GND Pin=L2-6
+Added Pin To Net: NetName=15V_GND Pin=R25-1
+Added Pin To Net: NetName=15V_GND Pin=R26-1
+Added Pin To Net: NetName=15V_GND Pin=R27-1
+Added Pin To Net: NetName=15V_GND Pin=IC4-7
+Added Pin To Net: NetName=15V_GND Pin=IC4-9
+Added Net: Name=15V_GND

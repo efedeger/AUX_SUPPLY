@@ -1,0 +1,681 @@
+* PSpice Model Editor - Version 22.1.0
+
+*$
+* PSpice Model Editor - Version 17.2.0
+******************************************************************************************************************************
+******************************************************************************************************************************
+*
+* DEVICE                   : AP64102 - Diodes Incorporated
+* PACKAGE                  : SO-8EP
+* DATE                     : 16JUNE2021
+* SIMULATOR                : PSPICE 17.2
+* MODEL TYPE               : TRANSIENT
+* DATASHEET NUMBER         : DS41978 Rev. 5 - 2
+* APPLICATION NUMBER       : NA
+* APPLICATION ORDER NUMBER : AP64102SP-EVM
+* MODEL VERSION            : 1.0
+*
+******************************************************************************************************************************
+******************************************************************************************************************************
+*
+*DISCLAIMER: This spice model is PSPICE compatible, developed in ALLEGRO version 17.2 or higher.
+*                        If this spice model is simulated in any other spice tool and any error is
+*                        encountered, please contact our support team at the link below:
+*                        https://www.diodes.com/about/contact-us/technical-support/
+*
+******************************************************************************************************************************
+******************************************************************************************************************************
+*
+* DEVICE NOTES:
+* Following features have been modelled:
+* 	1. Enable Start-up and Shutdown
+* 	2. Over voltage protecion
+* 	3. Over current protecion/Hiccup
+* 	4. Adjustable UVLO
+* 	5. Programmable frequency selection 
+* 	6. Programmable soft-Start time selection
+******************************************************************************************************************************
+*******************************************************************************************************************************
+.SUBCKT AP64102 BST VIN EN RT_CLK FB SS GND SW PARAMS: MODE=0 STEADY_STATE=0
+X_Top_Level_U278         Top_Level_N28086 Top_Level_N28142 Top_Level_VY_OK
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U299         Top_Level_UG SDWN_N Top_Level_N37495 HIGH_SIDE
++  AND3_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U268         FS Top_Level_N12211 Top_Level_N12222 AND2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U260         VFB Top_Level_N10918 Top_Level_N10983 COMP_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_Top_Level_U297         Top_Level_N43285 OVP LOW_SIDE OR2_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U280         Top_Level_VLD Top_Level_N13287 Top_Level_N15201
++  Top_Level_N51718 COMPHYS2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+X_Top_Level_U262         Top_Level_DCM_CCM Top_Level_N11012 INV_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U275         Top_Level_PWM Top_Level_N55318 Top_Level_CSACTRL
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+C_Top_Level_Cslope         Top_Level_N02977 0  1p   
+X_Top_Level_U250         Top_Level_N08967 Top_Level_N08960 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=50n
+X_Top_Level_U296         OVP Top_Level_N37495 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+V_Top_Level_V14         Top_Level_N47418 0 2m
+C_Top_Level_C1         Top_Level_PWMINT 0  1n   
+X_Top_Level_U292         Top_Level_N31078 Top_Level_CMP BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=15n
+X_Top_Level_U288         Top_Level_VY_OK SDWN Top_Level_N28146 OR2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U267         Top_Level_LGDRIVERISING Top_Level_CCMZCRISING
++  Top_Level_N12211 N12270 srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_Top_Level_U263         Top_Level_CCMZCRISING N11788 Top_Level_N11586 0
++  Top_Level_N11596 N11784 COUNTER PARAMS: MIN_PW=10N COUNT_RST=16
+X_Top_Level_U5         Top_Level_PWMINV Top_Level_LGDRIVE BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=10n
+X_Top_Level_U261         Top_Level_N10983 Top_Level_N11012 Top_Level_PFMEN
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+V_Top_Level_V4         Top_Level_N09943 0 -1m
+X_Top_Level_U270         Top_Level_PFMEN Top_Level_N12594 INV_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U258         Top_Level_CCMZC Top_Level_N10709 INV_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=20n
+X_Top_Level_U281         Top_Level_N51718 Top_Level_OC BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=10n
+X_Top_Level_U253         Top_Level_N09282 Top_Level_N09323 N09370
++  Top_Level_DECTRL srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+V_Top_Level_V9         Top_Level_N15201 0 6m
+V_Top_Level_V7         Top_Level_N13287 0 0.45
+X_Top_Level_U301         FS SDWN_N Top_Level_CONT Top_Level_N43386
++  AND3_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U282         SW 0 Top_Level_N15684 Top_Level_N15678
++  COMPHYS2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+X_Top_Level_U249         Top_Level_LGDRIVERISING Top_Level_N08960
++  Top_Level_N08967 Top_Level_ZCBLANK srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0
++  VTHRESH=0.5
+X_Top_Level_U306         SW Top_Level_N28138 Top_Level_N56037 Top_Level_N28086
++  COMPHYS2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+X_Top_Level_U254         Top_Level_PWM Top_Level_N09323 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=20n
+X_Top_Level_U310         Top_Level_LGDRIVE Top_Level_LGDRIVERISING one_shot
++  PARAMS:  T=5  
+X_Top_Level_U300         Top_Level_LGDRIVE SDWN_N Top_Level_LGBLANK
++  Top_Level_N43285 AND3_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U273         Top_Level_N55228 Top_Level_N55362 Top_Level_N55318
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U305         Top_Level_PWM Top_Level_PWMINV INV_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U304         Top_Level_N50575 Top_Level_PWMINT Top_Level_PWM
++  OR2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U265         Top_Level_N11915 Top_Level_N11903 Top_Level_N12177
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U283         Top_Level_N15678 Top_Level_N09079 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=20n
+X_Top_Level_U289         Top_Level_N28146 Top_Level_PWM Top_Level_CONT
++  Top_Level_CONTINV srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_Top_Level_U251         Top_Level_N09079 Top_Level_ZCBLANK Top_Level_N09282
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U276         Top_Level_PWMINV Top_Level_N28270 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=50n
+X_Top_Level_U284         SW Top_Level_N09437 Top_Level_N16110 Top_Level_N16104
++  COMPHYS2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+X_Top_Level_S3    Top_Level_PWM 0 Top_Level_N02977 0 AP64352_Top_Top_Level_S3 
+G_Top_Level_G2         Top_Level_VLD Top_Level_VSUM Top_Level_N02977 0 187u
+X_Top_Level_U272         Top_Level_PWM Top_Level_N55416 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=55n
+X_Top_Level_U293         Top_Level_CMP Top_Level_OC Top_Level_RST OR2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+V_Top_Level_V10         Top_Level_N15684 0 1m
+R_Top_Level_Rcsa         Top_Level_VLD 0  10k  
+X_Top_Level_U274         FS Top_Level_N55228 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+X_Top_Level_U307         Top_Level_N12177 Top_Level_N12222 Top_Level_DEEN
++  Top_Level_DEENNOT srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_Top_Level_U256         Top_Level_LGDRIVE Top_Level_N10518 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=40n
+X_Top_Level_U285         Top_Level_N16104 Top_Level_N10553 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=20n
+X_Top_Level_U290         Top_Level_PWMINV Top_Level_N28270 Top_Level_N28142
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+R_Top_Level_R1         Top_Level_N312980 Top_Level_PWMINT  1  
+I_Top_Level_I1         0 Top_Level_VLD DC 25u  
+E_Top_Level_ABM1         Top_Level_N11903 0 VALUE { IF(V(Top_Level_N11586) >
++  6.5, 1, 0)    }
+X_Top_Level_U259         Top_Level_N10709 Top_Level_CCMZC Top_Level_CCMZCRISING
++  AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U264         Top_Level_N11903 Top_Level_N11915 INV_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=5n
+X_Top_Level_U303         Top_Level_PWMINT Top_Level_N50575 one_shot PARAMS: 
++  T=100  
+V_Top_Level_V15         Top_Level_N56037 0 2m
+X_Top_Level_U269         Top_Level_N12594 Top_Level_DEEN Top_Level_N11596
++  OR2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U277         Top_Level_DEENNOT Top_Level_DECTRL Top_Level_LGBLANK
++  OR2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+C_Top_Level_Ccsa         Top_Level_VLD 0  15p   
+X_Top_Level_U257         Top_Level_N10518 Top_Level_LGDRIVE Top_Level_N10553
++  Top_Level_CCMZC AND3_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_Top_Level_U4         Top_Level_PWM Top_Level_UG BUF_DELAY_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=0.5 DELAY=10n
+R_Top_Level_Rslope         Top_Level_VLD Top_Level_VSUM  10k  
+X_Top_Level_U302         Top_Level_VSUM COMP Top_Level_N47418 Top_Level_N31078
++  COMPHYS2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+E_Top_Level_E1         Top_Level_N09437 Top_Level_N09943 Top_Level_DEEN 0 -1m
+X_Top_Level_U294         Top_Level_N43386 Top_Level_RST Top_Level_N312980
++  N31340 srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+V_Top_Level_V11         Top_Level_N16110 0 1m
+V_Top_Level_V13         Top_Level_N28138 0 {-2.2*80m}
+V_Top_Level_V5         VREF Top_Level_N10918 60m
+V_Top_Level_V6         Top_Level_DCM_CCM 0 0
+I_Top_Level_I2         VCC Top_Level_N02977 DC 1u  
+X_Top_Level_U271         Top_Level_PWM Top_Level_N55416 N55386 Top_Level_N55362
++  srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_Top_Level_U7         ISNS 0 0 Top_Level_VLD VCCS_LIMIT PARAMS:  IMIN=-30u
++  IMAX=1m GAIN=1
+X_DRV_S8    LOW_SIDE 0 VCC DRV_L_GATE DRIVER_DRV_S8 
+X_DRV_S2    DRV_L_GATE 0 SW GND DRIVER_DRV_S2 
+X_DRV_S9    DRV_N45610 0 DRV_L_GATE GND DRIVER_DRV_S9 
+X_DRV_S1    DRV_H_GATE SW VIN DRV_N18768 DRIVER_DRV_S1 
+X_DRV_U247         LOW_SIDE DRV_N45610 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+X_DRV_H1    DRV_N18768 SW ISNS 0 DRIVER_DRV_H1 
+D_DRV_U244         GND SW D_Dbody
+D_DRV_U245         DRV_N18768 VIN D_Dbody
+X_DRV_S3    HIGH_SIDE 0 BST DRV_H_GATE DRIVER_DRV_S3 
+X_DRV_S7    DRV_N45176 0 DRV_H_GATE SW DRIVER_DRV_S7 
+D_DRV_D1         VCC BST D_DBST 
+X_DRV_U246         HIGH_SIDE DRV_N45176 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+E_OSC_ABM2         OSC_I_FREQ 0 VALUE { 10p/((1/V(OSC_FREQ))-25n)    }
+X_OSC_U4         OSC_N01176 OSC_N01300 OSC_N01382 COMP_BASIC_GEN PARAMS: VDD=1
++  VSS=0 VTHRESH=0.5
+X_OSC_U247         OSC_SYNC_CLK OSC_SYNC_RST OSC_SYNC_VALID N37728
++  srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_OSC_U713         OSC_N39032 OSC_SYNC_VALID OSC_SYNC_CLK1 AND2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_OSC_U711         RT_CLK OSC_N38973 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+E_OSC_E1         OSC_RT_CLK_SYNC 0 RT_CLK GND 1
+D_OSC_U714         0 OSC_N01176 D_D1
+X_OSC_U248         OSC_N01382 OSC_SYNC_RST1 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+E_OSC_ABM3         OSC_ACT_FREQ 0 VALUE { 1/((V(OSC_V_FSS)*10p)/V(OSC_I_FREQ)) 
++    }
+X_OSC_U1         OSC_INT_RT_CLK OSC_ACT_FREQ N00341 CLK_SDWN oscillator PARAMS:
++   CLK_WIDTH=20N VOSC=1 COSC=10P
+E_OSC_E2         OSC_N17518 0 OSC_SYNC_CLK 0 1
+R_OSC_R7         OSC_N47400 OSC_FREQ  1  
+D_OSC_U245         OSC_N17518 OSC_N01176 D_D1
+V_OSC_V3         OSC_N00754 0 3.1
+R_OSC_R6         OSC_N01120 OSC_SYNC_CLK  1  
+X_OSC_U12         N40913 OSC_SYNC_RST2 OSC_N40673 OSC_FREQ_MAX GND GND
++  dffsr_rhpbasic_gen PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+E_OSC_ABM1         OSC_N47400 0 VALUE { LIMIT(
++ {(100000*1e6)/(0.5/V(OSC_RT_IN))}, 100k, 2.2MEG)    }
+X_OSC_U2         OSC_RT_CLK_SYNC OSC_N00713 OSC_N00754 OSC_SYNC_INT
++  COMPHYS_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_OSC_U708         OSC_N38286 OSC_N38308 asymmetric_delay PARAMS:
++  RISING_EDGE_DELAY=400n VTHRESH=0.5 FALLING_EDGE_DELAY=1n VDD=1 VSS=0
+V_OSC_V4         OSC_N01300 0 0.5
+C_OSC_C1         0 OSC_N01176  1.443 IC=0  
+X_OSC_U712         OSC_N38973 OSC_N39032 one_shot PARAMS:  T=20  
+X_OSC_U700         OSC_N38373 OSC_N38286 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+R_OSC_R2         RT_CLK OSC_N47386  1m  
+R_OSC_R1         OSC_N17518 OSC_N01176  {1/100k}  
+X_OSC_U710         OSC_SYNC_RST1 OSC_SYNC_RST2 OSC_SYNC_RST OR2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+V_OSC_V8         OSC_N47408 GND 0.5
+X_OSC_U246         OSC_INT_RT_CLK OSC_SYNC_CLK1 OSC_SYNC_VALID CLK
++  MUX2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_OSC_U147         OSC_SYNC_DELAY OSC_N38373 one_shot PARAMS:  T=30  
+X_OSC_U695         OSC_N38286 OSC_N38308 OSC_FREQ_MAX AND2_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+C_OSC_C3         OSC_FREQ 0  1n   
+X_OSC_U704         OSC_SYNC_INT OSC_SYNC_DELAY BUF_DELAY_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=0.5 DELAY=20n
+V_OSC_V2         OSC_N00713 0 3.5
+X_OSC_H1    OSC_N47386 OSC_N47408 OSC_RT_IN 0 RT_CLK_Block_OSC_H1 
+X_OSC_U146         OSC_SYNC_INT OSC_N40673 one_shot PARAMS:  T=30  
+V_OSC_V9         OSC_V_FSS 0  
++SIN 1 0.06 1.024k 0 0 0
+X_OSC_U3         OSC_SYNC_INT OSC_N01120 one_shot PARAMS:  T=50  
+C_OSC_C2         OSC_SYNC_CLK 0  1n   
+C_EA_C1         VFB GND  3p   
+G_EA_ABM2I1         0 COMP VALUE { (V(VREF)-V(VFB))*1.5m    }
+X_EA_S1    SDWN 0 COMP 0 Error_Amplifier_EA_S1 
+R_EA_R3         COMP EA_N29943  37k  
+C_EA_C4         EA_N29943 0  2.7n IC=0  
+C_EA_C2         COMP 0  500f   
+C_EA_C3         COMP 0  0.1p   
+R_EA_R1         FB VFB  6k  
+X_HS_U2         FB HS_N00964 OVP COMP_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_HS_HICC_U268         HS_HICC_N17025 HS_HICCUP HS_HICC_RST OR2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+E_HS_HICC_ABM2         HS_HICC_N19113 0 VALUE { IF(V(HS_HICC_N19117) > 
++ {MODE*7192+1000}, 1, 0)    }
+X_HS_HICC_U270         CLK SSDONE HS_HICC_N16945 HS_HICC_N18720 AND3_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_HS_HICC_U269         HS_HICC_N18579 HS_HICC_HICCUP_END HS_HICCUP N18565
++  srlatchrhp_basic_gen PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+X_HS_HICC_U272         HS_HICCUP CLK HS_HICC_N18948 AND2_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_HS_HICC_U267         HS_HICC_N18321 HS_HICC_N18579 BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=10n
+X_HS_HICC_U266         HS_HICC_N16945 HS_HICC_N17025 INV_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_HS_HICC_U264         HS_HICC_N16858 FB HS_HICC_N16945 COMP_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=0.5
+X_HS_HICC_U271         HS_HICC_N18948 N19023 HS_HICC_N19117 0 HS_HICC_N19002
++  N19019 COUNTER PARAMS: MIN_PW=10N COUNT_RST={MODE*7192+1001}
+V_HS_HICC_V1         HS_HICC_N16858 0 0.4
+X_HS_HICC_U263         HS_HICC_N18720 N18561 HS_HICC_N18280 0 HS_HICC_RST
++  N18557 COUNTER PARAMS: MIN_PW=10N COUNT_RST={MODE*462+51}
+X_HS_HICC_U273         HS_HICCUP HS_HICC_N19002 INV_BASIC_GEN PARAMS: VDD=1
++  VSS=0 VTHRESH=500E-3
+E_HS_HICC_ABM1         HS_HICC_N18321 0 VALUE { IF(V(HS_HICC_N18280) > 
++ {MODE*462+50}, 1, 0)    }
+X_HS_HICC_U274         HS_HICC_N19113 HS_HICC_HICCUP_END BUF_DELAY_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY=10n
+X_HS_EN_U247         VIN HS_EN_N17105 HS_EN_N17129 HS_EN_VIN_OK
++  COMPHYS_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+D_HS_EN_U246         0 HS_EN_EN_INT D_D1
+V_HS_EN_V1         HS_EN_N16698 0 1.18
+X_HS_EN_U252         HS_EN_EN_OK HS_EN_VIN_OK HS_EN_N18838 AND2_BASIC_GEN
++  PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+X_HS_EN_U251         HS_HICCUP HS_EN_N19086 INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+G_HS_EN_ABMII1         VCC HS_EN_EN_INT VALUE { IF(V(HS_EN_EN_OK) > 0.5, 
++ {4u+1.5u}, 1.5u)    }
+D_HS_EN_U245         HS_EN_EN_INT VCC D_DBST
+R_HS_EN_R1         EN HS_EN_EN_INT  20k  
+X_HS_EN_U254         HS_EN_N18838 CLK_SDWN INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+V_HS_EN_V2         HS_EN_N16902 0 0.09
+V_HS_EN_V3         HS_EN_N17105 0 3.5
+X_HS_EN_U249         SDWN_N SDWN INV_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+V_HS_EN_V4         HS_EN_N17129 0 400m
+X_HS_EN_U253         HS_EN_N18838 HS_EN_N19086 SDWN_N AND2_BASIC_GEN PARAMS:
++  VDD=1 VSS=0 VTHRESH=500E-3
+X_HS_EN_U1         HS_EN_EN_INT HS_EN_N16698 HS_EN_N16902 HS_EN_EN_OK
++  COMPHYS_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+E_HS_EN_ABM1         VCC 0 VALUE { LIMIT(V(VIN), 0, 5)    }
+V_HS_V1         HS_N00964 0 0.88
+X_HS_U1         SDWN_N CLK FS AND2_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=500E-3
+E_SS_ABM1         VREF 0 VALUE { LIMIT(MIN(V(SS_VREF_EXT), V(SS_VREF_INT)), 0,
++  0.8)    }
+X_SS_U2         SDWN SDWN_N SS_SS_INT VCC SS_VREF_INT GND SOFTST_GEN PARAMS:
++  ISS=4u VREF_VAL=1 RDIS=100
+X_SS_U1         SDWN SDWN_N SS VCC SS_VREF_EXT GND SOFTST_GEN PARAMS: ISS=4u
++  VREF_VAL=1 RDIS=100
+X_SS_U3         SS_N01793 SS_N01909 SSDONE COMP_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=0.5
+E_SS_ABM2         SS_N01793 0 VALUE { LIMIT(MIN(V(SS_VREF_EXT),
++  V(SS_VREF_INT)), 0,1)    }
+V_SS_V1         SS_N01909 0 0.8
+C_SS_C1         SS_SS_INT GND  {(4u/0.8)*2m} IC={Steady_State*0.8}  
+.ENDS AP64352
+*$
+.subckt AP64102_Top_Top_Level_S3 1 2 3 4  
+S_Top_Level_S3         3 4 1 2 _Top_Level_S3
+RS_Top_Level_S3         1 2 1G
+.MODEL         _Top_Level_S3 VSWITCH Roff=500MEG Ron=100m Voff=0.8 Von=0.2
+.ends AP64102_Top_Top_Level_S3
+*$
+.subckt DRIVER_DRV_S8 1 2 3 4  
+S_DRV_S8         3 4 1 2 _DRV_S8
+RS_DRV_S8         1 2 1G
+.MODEL         _DRV_S8 VSWITCH Roff=1G Ron=10m Voff=0.2 Von=0.8
+.ends DRIVER_DRV_S8
+*$
+.subckt DRIVER_DRV_S2 1 2 3 4  
+S_DRV_S2         3 4 1 2 _DRV_S2
+RS_DRV_S2         1 2 1G
+.MODEL         _DRV_S2 VSWITCH Roff=10MEG Ron=80m Voff=2.95 Von=3.05
+.ends DRIVER_DRV_S2
+*$
+.subckt DRIVER_DRV_S9 1 2 3 4  
+S_DRV_S9         3 4 1 2 _DRV_S9
+RS_DRV_S9         1 2 1G
+.MODEL         _DRV_S9 VSWITCH Roff=1G Ron=10m Voff=0.2 Von=0.8
+.ends DRIVER_DRV_S9
+*$
+.subckt DRIVER_DRV_S1 1 2 3 4  
+S_DRV_S1         3 4 1 2 _DRV_S1
+RS_DRV_S1         1 2 1G
+.MODEL         _DRV_S1 VSWITCH Roff=10MEG Ron=150m Voff=2.95 Von=3.05
+.ends DRIVER_DRV_S1
+*$
+.subckt DRIVER_DRV_H1 1 2 3 4  
+H_DRV_H1         3 4 VH_DRV_H1 8.9u
+VH_DRV_H1         1 2 0V
+.ends DRIVER_DRV_H1
+*$
+.subckt DRIVER_DRV_S3 1 2 3 4  
+S_DRV_S3         3 4 1 2 _DRV_S3
+RS_DRV_S3         1 2 1G
+.MODEL         _DRV_S3 VSWITCH Roff=1G Ron=10m Voff=0.2 Von=0.8
+.ends DRIVER_DRV_S3
+*$
+.subckt DRIVER_DRV_S7 1 2 3 4  
+S_DRV_S7         3 4 1 2 _DRV_S7
+RS_DRV_S7         1 2 1G
+.MODEL         _DRV_S7 VSWITCH Roff=1G Ron=10m Voff=0.2 Von=0.8
+.ends DRIVER_DRV_S7
+*$
+.subckt RT_CLK_Block_OSC_H1 1 2 3 4  
+H_OSC_H1         3 4 VH_OSC_H1 -1
+VH_OSC_H1         1 2 0V
+.ends RT_CLK_Block_OSC_H1
+*$
+.subckt Error_Amplifier_EA_S1 1 2 3 4  
+S_EA_S1         3 4 1 2 _EA_S1
+RS_EA_S1         1 2 1G
+.MODEL         _EA_S1 VSWITCH Roff=80Meg Ron=1m Voff=0.2 Von=0.8
+.ends Error_Amplifier_EA_S1
+*$
+.SUBCKT INV_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n 
+E_ABMGATE1    YINT1 0 VALUE {{IF(V(A) > {VTHRESH} , 
++ {VDD},{VSS})}}
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.3}
+E_ABMGATE2    YINT3 0 VALUE {{IF(V(YINT2) > {VTHRESH} , 
++ {VSS},{VDD})}}
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS INV_DELAY_BASIC_GEN
+*$
+.SUBCKT INV_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH} , 
++ {VSS},{VDD})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS INV_BASIC_GEN
+*$
+.SUBCKT AND2_BASIC_GEN A B Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  &  
++ V(B) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS AND2_BASIC_GEN
+*$
+.SUBCKT AND3_BASIC_GEN A B C Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  &  
++ V(B) > {VTHRESH} &
++ V(C) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS AND3_BASIC_GEN
+*$
+.SUBCKT OR2_BASIC_GEN A B Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  |  
++ V(B) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS OR2_BASIC_GEN
+*$
+.SUBCKT OR3_BASIC_GEN A B C Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  |  
++ V(B) > {VTHRESH} |
++ V(C) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS OR3_BASIC_GEN
+*$
+.SUBCKT BUF_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH} , 
++ {VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS BUF_BASIC_GEN
+*$
+.SUBCKT BUF_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n 
+E_ABMGATE1    YINT1 0 VALUE {{IF(V(A) > {VTHRESH} , 
++ {VDD},{VSS})}}
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.3}
+E_ABMGATE2    YINT3 0 VALUE {{IF(V(YINT2) > {VTHRESH} , 
++ {VDD},{VSS})}}
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS BUF_DELAY_BASIC_GEN
+*$
+.SUBCKT COMP_BASIC_GEN INP INM Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5	
+E_ABM Yint 0 VALUE {IF (V(INP) > 
++ V(INM), {VDD},{VSS})}
+R1 Yint Y 1
+C1 Y 0 1n
+.ENDS COMP_BASIC_GEN
+*$
+.SUBCKT COMPHYS2_BASIC_GEN INP INM HYS OUT PARAMS: VDD=1 VSS=0 VTHRESH=0.5	
++ T=10
+EIN INP1 INM1 INP INM 1 
+EHYS INM2 INM1 VALUE { IF( V(1) > {VTHRESH},-V(HYS)/2,V(HYS)/2) }
+EOUT OUT 0 VALUE { IF( V(INP1)>V(INM2), {VDD} ,{VSS}) }
+R1 OUT 1 1
+C1 1 0 {T*1e-9}
+RINP1 INP1 0 10K
+RINM2 INM2 0 10K
+.ENDS COMPHYS2_BASIC_GEN
+*$
+.SUBCKT COMPHYS_BASIC_GEN INP INM HYS OUT PARAMS: VDD=1 VSS=0 VTHRESH=0.5	
+EIN INP1 INM1 INP INM 1 
+EHYS INP1 INP2 VALUE { IF( V(1) > {VTHRESH},-V(HYS),0) }
+EOUT OUT 0 VALUE { IF( V(INP2)>V(INM1), {VDD} ,{VSS}) }
+R1 OUT 1 1
+C1 1 0 5n
+RINP1 INP1 0 1K
+.ENDS COMPHYS_BASIC_GEN
+*$
+.SUBCKT MUX2_BASIC_GEN A B S Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+E_ABMGATE  YINT 0 VALUE {{IF(V(S) > {VTHRESH},  
++ V(B),V(A))}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS MUX2_BASIC_GEN
+*$
+.SUBCKT ONE_SHOT IN OUT PARAMS:  T=100
+S_S1         MEAS 0 RESET2 0 S1
+E_ABM1         CH 0 VALUE { IF( V(IN)>0.5 | V(OUT)>0.5,1,0)    }
+R_R2         RESET2 RESET  0.1  
+E_ABM3         OUT 0 VALUE { IF( V(MEAS)<0.5 & V(CH)>0.5,1,0)    }
+R_R1         MEAS CH  {T} 
+C_C2         0 RESET2  1.4427N  
+C_C1         0 MEAS  1.4427N  
+E_ABM2         RESET 0 VALUE { IF(V(CH)<0.5,1,0)    }
+.MODEL S1 VSWITCH
++ ROFF=1E+009
++ RON=1
++ VOFF=0.25
++ VON=0.75
+.ENDS ONE_SHOT
+*$
+.SUBCKT DFFSR_RHPBASIC_GEN Q QB CLK D R S PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+X1 CLK CLKdel INV_DELAY_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH} DELAY = 15n
+X2 CLK CLKdel CLKint AND2_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}  
+GQ 0 Qint VALUE = {IF(V(R) > {VTHRESH},-5,IF(V(S) > {VTHRESH},5, IF(V(CLKint)> {VTHRESH}, 
++ IF(V(D)> {VTHRESH},5,-5),0)))}
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS} 
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_DELAY_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH} DELAY = 20n
+RQq Qqqd1 Q 1
+EQb Qbr 0 VALUE = {IF( V(Q) > {VTHRESH}, {VSS},{VDD})}
+RQb Qbr Qb 1 
+Cdummy1 Q 0 1nF 
+Cdummy2 QB 0 1nF 
+.IC V(Qint) {VSS}
+.model d_d1 d
++ is=1e-015
++ tt=1e-011
++ rs=0.05
++ n=0.01
+.ENDS DFFSR_RHPBASIC_GEN
+*$
+.SUBCKT SRLATCHRHP_BASIC_GEN S R Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+GQ 0 Qint VALUE = {IF(V(R) > {VTHRESH},-5,IF(V(S)>{VTHRESH},5, 0))}
+CQint Qint 0 1n IC=0
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS} 
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+EQb Qbr 0 VALUE = {IF( V(Q) > {VTHRESH}, {VSS},{VDD})}
+RQb Qbr QB 1 
+Cdummy1 Q 0 1n 
+Cdummy2 QB 0 1n 
+.IC V(Qint) {VSS}
+.model d_d1 d
++ is=1e-015
++ tt=1e-011
++ rs=0.05
++ n=0.01
+.ENDS SRLATCHRHP_BASIC_GEN
+*$
+.SUBCKT SRLATCHSHP_BASIC_GEN S R Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5 
+GQ 0 Qint VALUE = {IF(V(S) > {VTHRESH},5,IF(V(R)>{VTHRESH},-5, 0))}
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS} 
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+EQb Qbr 0 VALUE = {IF( V(Q) > {VTHRESH}, {VSS},{VDD})}
+RQb Qbr QB 1 
+Cdummy1 Q 0 1n 
+Cdummy2 QB 0 1n 
+.IC V(Qint) {VSS}
+.model d_d1 d
++ is=1e-015
++ tt=1e-011
++ rs=0.05
++ n=0.01
+.ENDS SRLATCHSHP_BASIC_GEN
+*$
+.SUBCKT Counter CLK COUNT_FE COUNT_RE GND RESET RST_INT PARAMS: min_pw=10n count_rst=128 
+R_R4         N16838390 N16838391  {MIN_PW/2}  
+R_R5         N16842332 CLKRE  1  
+C_C5         GND CLKRE  1n  
+R_R3         RST_INT N16832011  1  
+E_ABM4         N16813271 0 VALUE { IF(V(RESET)>0.5 |
++  V(RST_INT)>0.5,0,IF(V(CLKRE)>0.55,V(COUNT_FE)+1,V(COUNT_RE)))    }
+R_R6         N168433471 CLKI  1  
+E_ABM6         N16832011 0 VALUE { if(v(COUNT_RE) < 10m,0,if(v(COUNT_FE)>
++ {COUNT_RST}-0.1,1, V(RST_INT)))    }
+C_C1         GND COUNT_RE_INT  1n IC=0 
+C_C6         GND CLKI  1n  
+C_C3         GND RST_INT  1n IC=0 
+E_ABM10         N168433471 0 VALUE { IF(V(CLK)<0.5,1,0)    }
+R_R1         COUNT_FE_INT N33733  1  
+E_ABM8         N16840706 0 VALUE { IF(V(RST_INT)<0.5,1,0)    }
+C_C4         GND N16838391  1.443n  
+E_E4         COUNT_RE GND COUNT_RE_INT GND 1
+R_R2         COUNT_RE_INT N16813271  1  
+E_ABM2         N33733 0 VALUE { IF(V(RESET)>0.5 |
++  V(RST_INT)>0.5,0,IF(V(CLKI)>0.55,V(COUNT_RE_INT),V(COUNT_FE)))    }
+E_E3         COUNT_FE GND COUNT_FE_INT GND 1
+C_C2         GND COUNT_FE_INT  1n IC=0 
+E_ABM7         N16838390 0 VALUE { IF(V(CLK)<0.5,1,0)    }
+E_ABM9         N16842332 0 VALUE { IF(V(N16838391)>0.5,0,IF(V(CLK)>0.5 &
++  V(N16840706)>0.5,1,0))    }
+.ENDS Counter
+*$
+.SUBCKT Oscillator CLK FREQ RAMP SDWN PARAMS: CLK_WIDTH=20N VOSC=1 COSC=10P
+V_Vref         VREF_OSC 0 {Vosc}
+C_Cramp         RAMP 0  {Cosc}  
+X_Sdisch    DISCH 0 RAMP 0 Oscillator_Sdisch 
+E_ABM1         TIME_PERIOD 0 VALUE { {1/{V(FREQ)}-(CLK_WIDTH+5n)}    }
+X_U2         CLK N16698680 BUF_DELAY_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
++  DELAY={CLK_WIDTH}
+X_U131         RAMP VREF_OSC CLK COMP_BASIC_GEN PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+D_D11         RAMP N16699162 D_Dosc 
+V_V45         N16699162 0 {Vosc+4}
+G_ABMI3         N16699162 RAMP VALUE { {Cosc*Vosc/V(Time_Period)}    }
+X_U134         SDWN N16698680 DISCH OR2_BASIC_GEN PARAMS: VDD=1 VSS=0
++  VTHRESH=500E-3
+.model D_Dosc d
++ is=1e-015
++ tt=1e-011
++ rs=0.01
++ n=0.1
+.IC    V(RAMP)=0
+.ENDS Oscillator
+*$
+.subckt Oscillator_Sdisch 1 2 3 4  
+S_Sdisch         3 4 1 2 _Sdisch
+RS_Sdisch         1 2 1G
+.MODEL         _Sdisch VSWITCH Roff=100G Ron=100m Voff=0.2 Von=0.8
+.ends Oscillator_Sdisch
+*$
+.SUBCKT Softst_Gen DISABLE_SS EN_SS SS_INT 
++ VDD VREF VSS PARAMS: 
++ Iss=1u
++ VREF_VAL=1 
++ Rdis=3k
+D_D62         SS_INT VDD D_Dsoftstart 
+G_ABMII1         VDD SS_INT VALUE { IF(V(EN_SS) > 0.5,Iss,0)    }
+X_S1    DISABLE_SS VSS SS_INT VSS Softst_Gen_S1 PARAMS: Rdis={Rdis} 
+E_ABM9         VREF 0 VALUE { MIN(V(SS_INT) ,{VREF_VAL})    }
+.ENDS Softst_Gen
+*$
+.subckt Softst_Gen_S1 1 2 3 4  PARAMS: Rdis=3k
+S_S1         3 4 1 2 _S1
+RS_S1         1 2 1G
+.MODEL         _S1 VSWITCH Roff=1e9 Ron={Rdis} Voff=0.2 Von=0.8
+.ends Softst_Gen_S1
+*$
+.model D_Dsoftstart d
++ is=1e-015
++ tt=1e-011
++ rs=0.5
++ n=0.1
+*$
+.subckt asymmetric_delay inp  out params: rising_edge_delay=1 vthresh=0.5
++  falling_edge_delay=1 vdd=1 vss=0
+e_abm3         inp1 0 value { if(v(inp) > {vthresh}, {vdd} , {vss})    }
+e_abm1         yin4 0 value { if(v(yin3) > {vthresh}, {vdd} , {vss})    }
+e_abm2         yin2 0 value { if(v(yin1) > {vthresh}, {vdd} , {vss})    }
+r_rint         inp1 yin1  1  
+c_cint         yin1 0  {1.443*rising_edge_delay} 
+d_d10         yin1 inp1 d_d1
+r_r1         yin4 out  1  
+r_rout         yin2 yin3  1  
+c_cout         yin3 0 {1.443*falling_edge_delay} 
+c_c1         0 out  1n   
+d_d11        yin2 yin3 d_d1
+.model d_d1 d
++ is=1e-015
++ tt=1e-011
++ rs=0.005
++ n=0.1
+.ends asymmetric_delay
+*$
+.SUBCKT VCCS_LIMIT  IN1 IN2 OUTP OUTN PARAMS: IMIN=0 IMAX=1m GAIN=30u
+G_U1_ABM2I4     OUTP OUTN VALUE { {LIMIT((V(IN1) - V(IN2))*{GAIN}, {IMIN},
++ {IMAX})}    }
+.ENDS VCCS_LIMIT
+*$
+.model D_Dbody d
++ is=1e-015
++ n=0.7
++ rs=10m
+*$
+.model D_DBST d
++ is=1e-015
++ n=0.01
++ rs=10m
++ tt=10n
+*$
+.model D_D1 d
++ is=1e-015
++ n=0.01
++ tt=1e-011
+*$

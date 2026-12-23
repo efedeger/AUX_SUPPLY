@@ -1,0 +1,1309 @@
+Plecs {
+  Name          "TL431_controller_sweep"
+  Version       "3.2"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  StopTime      "1.0"
+  Solver        "radau"
+  MaxStep       "1"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol        "1e-6"
+  AbsTol        "-1"
+  TurnOnThreshold "0"
+  NegativeSwitchLossMsg "3"
+  InitializationCommands ""
+  InitialState  "1"
+  SystemState   ""
+  Schematic {
+    Location      [1203, 182; 1705, 445]
+    ShowBrowser   off
+    BrowserWidth  100
+    Component {
+      Type          SmallSignalResponse
+      Name          "resp"
+      Show          on
+      Position      [340, 125]
+      Direction     right
+      Flipped       off
+      Parameter {
+        Variable      "ShowReference"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "InvertReference"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          DCVoltageSource
+      Name          "V_dc"
+      Show          on
+      Position      [160, 185]
+      Direction     down
+      Flipped       on
+      Parameter {
+        Variable      "V"
+        Value         "5"
+        Show          on
+      }
+    }
+    Component {
+      Type          VoltageSource
+      Name          "Vo"
+      Show          on
+      Position      [160, 145]
+      Direction     down
+      Flipped       on
+    }
+    Component {
+      Type          SmallSignalPerturbation
+      Name          "pert"
+      Show          on
+      Position      [60, 145]
+      Direction     right
+      Flipped       off
+      Parameter {
+        Variable      "ShowInput"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Gain
+      Name          "Gain"
+      Show          off
+      Position      [110, 145]
+      Direction     right
+      Flipped       off
+      Parameter {
+        Variable      "K"
+        Value         "-1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Multiplication"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "Voltage\ncontroller"
+      Show          on
+      Position      [265, 125]
+      Direction     up
+      Flipped       off
+      Frame         [-20, -20; 20, 20]
+      LabelPosition [0, 23]
+      LabelAlign    up
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [-25, 10]
+        Direction     left
+      }
+      Terminal {
+        Type          Port
+        Position      [-25, -10]
+        Direction     left
+      }
+      Schematic {
+        Location      [1731, 493; 2352, 836]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Capacitor
+          Name          "Cz"
+          Show          on
+          Position      [225, 185]
+          Direction     left
+          Flipped       on
+          Parameter {
+            Variable      "C"
+            Value         "159e-9"
+            Show          on
+          }
+          Parameter {
+            Variable      "v_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Rled"
+          Show          on
+          Position      [225, 130]
+          Direction     left
+          Flipped       off
+          Parameter {
+            Variable      "R"
+            Value         "725"
+            Show          on
+          }
+        }
+        Component {
+          Type          Ground
+          Name          "Ground2"
+          Show          off
+          Position      [405, 185]
+          Direction     down
+          Flipped       on
+        }
+        Component {
+          Type          Resistor
+          Name          "Rc1"
+          Show          on
+          Position      [380, 95]
+          Direction     down
+          Flipped       on
+          Parameter {
+            Variable      "R"
+            Value         "1600"
+            Show          on
+          }
+        }
+        Component {
+          Type          DCVoltageSource
+          Name          "Vref"
+          Show          on
+          Position      [450, 45]
+          Direction     left
+          Flipped       off
+          Parameter {
+            Variable      "V"
+            Value         "5"
+            Show          on
+          }
+        }
+        Component {
+          Type          Ground
+          Name          "Ground3"
+          Show          off
+          Position      [490, 65]
+          Direction     down
+          Flipped       on
+        }
+        Component {
+          Type          Resistor
+          Name          "R1"
+          Show          on
+          Position      [110, 175]
+          Direction     up
+          Flipped       off
+          Parameter {
+            Variable      "R"
+            Value         "10e3"
+            Show          on
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "R2"
+          Show          on
+          Position      [110, 275]
+          Direction     up
+          Flipped       off
+          Parameter {
+            Variable      "R"
+            Value         "10e3"
+            Show          on
+          }
+        }
+        Component {
+          Type          Output
+          Name          "Vc"
+          Show          on
+          Position      [555, 150]
+          Direction     right
+          Flipped       off
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "-"
+          Show          on
+          Position      [65, 305]
+          Direction     right
+          Flipped       off
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "+"
+          Show          on
+          Position      [65, 130]
+          Direction     right
+          Flipped       off
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Capacitor
+          Name          "C2"
+          Show          on
+          Position      [405, 150]
+          Direction     up
+          Flipped       off
+          Parameter {
+            Variable      "C"
+            Value         "40e-9"
+            Show          on
+          }
+          Parameter {
+            Variable      "v_init"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Voltmeter
+          Name          "Vm1"
+          Show          off
+          Position      [495, 150]
+          Direction     up
+          Flipped       off
+        }
+        Component {
+          Type          Resistor
+          Name          "Rc2"
+          Show          on
+          Position      [380, 215]
+          Direction     down
+          Flipped       on
+          Parameter {
+            Variable      "R"
+            Value         "1600"
+            Show          on
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "Sub5"
+          Show          off
+          Position      [340, 155]
+          Direction     left
+          Flipped       off
+          Frame         [-25, -25; 25, 25]
+          LabelPosition [0, 0]
+          MaskType      "Optocoupler"
+          MaskDescription "Behavioral model of an optocoupler. The optocoupler"
+" is modeled with an diode at the input and a controlled current source at the"
+" output. The current transfer ratio is constant."
+          MaskDisplay   "line([6, 6, -6, 6], [-22, -8, -15, -22])\nline([-6, -"
+"6], [-22, -8])\nline([-15, -6], [-15, -15])\nline([15, 6], [-15, -15])\n\nlin"
+"e([5, 5], [-3, 7])\nline([5, 3], [8, 3])\nline([5, 7], [8, 3])\nline([-5, -5]"
+", [-3, 7])\nline([-5, -3], [8, 3])\nline([-5, -7], [8, 3])\n\nline([-10, 10],"
+" [13, 13])\nline([5, 15], [13, 22])\nline([-5, -15], [13, 22])\n\nline([-15, "
+"-13], [22, 17])\nline([-15, -9.5], [22.5, 20.5])\n\nline([-15, -15], [-15, -2"
+"5])\nline([15, 15], [-15, -25])\nline([-15, -15], [23, 25])\nline([15, 15], ["
+"22, 25])"
+          MaskIconFrame on
+          MaskIconOpaque on
+          MaskIconRotates on
+          Parameter {
+            Variable      "Vled"
+            Prompt        "Diode Forward Voltage Drop"
+            Type          FreeText
+            Value         "1.05"
+            Show          off
+          }
+          Parameter {
+            Variable      "ctr"
+            Prompt        "Current Transfer Ratio"
+            Type          FreeText
+            Value         "2.5"
+            Show          off
+          }
+          Parameter {
+            Variable      "Vsat"
+            Prompt        "Vce sat"
+            Type          FreeText
+            Value         "0.3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Cvce"
+            Prompt        "Capacitance (Vce)"
+            Type          FreeText
+            Value         "10e-12"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [15, -30]
+            Direction     up
+          }
+          Terminal {
+            Type          Port
+            Position      [-15, -30]
+            Direction     up
+          }
+          Terminal {
+            Type          Port
+            Position      [-15, 30]
+            Direction     down
+          }
+          Terminal {
+            Type          Port
+            Position      [15, 30]
+            Direction     down
+          }
+          Schematic {
+            Location      [1340, 678; 1937, 931]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          Ammeter
+              Name          "Am1"
+              Show          off
+              Position      [170, 115]
+              Direction     up
+              Flipped       off
+            }
+            Component {
+              Type          CurrentSource
+              Name          "I"
+              Show          on
+              Position      [300, 115]
+              Direction     down
+              Flipped       off
+            }
+            Component {
+              Type          Port
+              Name          "A"
+              Show          on
+              Position      [120, 50]
+              Direction     right
+              Flipped       off
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "K"
+              Show          on
+              Position      [120, 155]
+              Direction     right
+              Flipped       off
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "e"
+              Show          on
+              Position      [430, 155]
+              Direction     right
+              Flipped       on
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "c"
+              Show          on
+              Position      [430, 55]
+              Direction     right
+              Flipped       on
+              Parameter {
+                Variable      "Index"
+                Value         "4"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Diode
+              Name          "LED"
+              Show          on
+              Position      [170, 80]
+              Direction     up
+              Flipped       off
+              Parameter {
+                Variable      "Vf"
+                Value         "Vled"
+                Show          on
+              }
+              Parameter {
+                Variable      "Ron"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "0"
+                Show          off
+              }
+            }
+            Component {
+              Type          Capacitor
+              Name          "C1"
+              Show          on
+              Position      [365, 110]
+              Direction     up
+              Flipped       off
+              Parameter {
+                Variable      "C"
+                Value         "Cvce"
+                Show          on
+              }
+              Parameter {
+                Variable      "v_init"
+                Value         "0"
+                Show          off
+              }
+            }
+            Component {
+              Type          Gain
+              Name          "Gain"
+              Show          on
+              Position      [235, 115]
+              Direction     right
+              Flipped       off
+              Parameter {
+                Variable      "K"
+                Value         "ctr"
+                Show          off
+              }
+              Parameter {
+                Variable      "Multiplication"
+                Value         "1"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "A"
+              SrcTerminal   1
+              Points        [170, 50]
+              DstComponent  "LED"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "K"
+              SrcTerminal   1
+              Points        [170, 155]
+              DstComponent  "Am1"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "LED"
+              SrcTerminal   2
+              DstComponent  "Am1"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "c"
+              SrcTerminal   1
+              Points        [365, 55]
+              Branch {
+                Points        [300, 55]
+                DstComponent  "I"
+                DstTerminal   1
+              }
+              Branch {
+                DstComponent  "C1"
+                DstTerminal   1
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "e"
+              SrcTerminal   1
+              Points        [365, 155]
+              Branch {
+                Points        [300, 155]
+                DstComponent  "I"
+                DstTerminal   2
+              }
+              Branch {
+                DstComponent  "C1"
+                DstTerminal   2
+              }
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Gain"
+              SrcTerminal   2
+              DstComponent  "I"
+              DstTerminal   3
+            }
+            Connection {
+              Type          Signal
+              SrcComponent  "Am1"
+              SrcTerminal   3
+              DstComponent  "Gain"
+              DstTerminal   1
+            }
+          }
+        }
+        Component {
+          Type          Subsystem
+          Name          "TL431"
+          Show          on
+          Position      [260, 245]
+          Direction     left
+          Flipped       on
+          Frame         [-10, -10; 10, 10]
+          LabelPosition [-13, 13]
+          LabelAlign    topright
+          MaskType      "TL431 Shunt Regulator"
+          MaskDescription "The TL431 is an adjustable three-terminal regulator"
+" with a reference voltage of 2.5 volts."
+          MaskDisplay   "line([-6, -6, 6, -6], [-7, 7, 0, -7])\nline([6, 6], ["
+"-7, 7])\nline([6, 3], [-7, -7])\nline([6, 9], [7, 7])\nline([-20, -6], [0, 0]"
+")\nline([20, 6], [0, 0])\nline([0, 0], [4, 20])\n"
+          MaskIconFrame off
+          MaskIconOpaque on
+          MaskIconRotates on
+          Parameter {
+            Variable      "Vref"
+            Prompt        "Internal reference voltage"
+            Type          FreeText
+            Value         "2.5"
+            Show          off
+          }
+          Parameter {
+            Variable      "Vmax"
+            Prompt        "Maximum output voltage"
+            Type          FreeText
+            Value         "5"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [0, 15]
+            Direction     down
+          }
+          Terminal {
+            Type          Port
+            Position      [15, 0]
+            Direction     right
+          }
+          Terminal {
+            Type          Port
+            Position      [-15, 0]
+            Direction     left
+          }
+          Schematic {
+            Location      [422, 761; 819, 973]
+            ShowBrowser   off
+            BrowserWidth  100
+            Component {
+              Type          Port
+              Name          "Vref"
+              Show          on
+              Position      [60, 70]
+              Direction     right
+              Flipped       off
+              Parameter {
+                Variable      "Index"
+                Value         "1"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "K"
+              Show          on
+              Position      [300, 80]
+              Direction     right
+              Flipped       on
+              Parameter {
+                Variable      "Index"
+                Value         "2"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Port
+              Name          "A"
+              Show          on
+              Position      [300, 145]
+              Direction     right
+              Flipped       on
+              Parameter {
+                Variable      "Index"
+                Value         "3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Width"
+                Value         "-1"
+                Show          off
+              }
+            }
+            Component {
+              Type          Subsystem
+              Name          "Op-Amp1"
+              Show          off
+              Position      [185, 80]
+              Direction     up
+              Flipped       off
+              Frame         [-20, -20; 20, 20]
+              LabelPosition [0, -23]
+              LabelAlign    down
+              MaskType      "Op-Amp"
+              MaskDescription "Ideal op-amp with finite gain."
+              MaskHelp      "opamp.html"
+              MaskDisplay   "line([-20, -20, 20, -20], [20, -20, 0, 20])\ntext"
+"(-14, 10, '+')\ntext(-14, -10, '-')"
+              MaskIconFrame off
+              MaskIconOpaque on
+              MaskIconRotates on
+              MaskInit      "tau=1/(2*pi*fc)"
+              Parameter {
+                Variable      "A"
+                Prompt        "Open-loop gain"
+                Type          FreeText
+                Value         "750"
+                Show          on
+              }
+              Parameter {
+                Variable      "fc"
+                Prompt        "Cutoff frequency (Hz)"
+                Type          FreeText
+                Value         "2.5e3"
+                Show          on
+              }
+              Parameter {
+                Variable      "Vsat"
+                Prompt        "Vo max"
+                Type          FreeText
+                Value         "Vmax"
+                Show          on
+              }
+              Terminal {
+                Type          Port
+                Position      [-25, 10]
+                Direction     left
+              }
+              Terminal {
+                Type          Port
+                Position      [-25, -10]
+                Direction     left
+              }
+              Terminal {
+                Type          Port
+                Position      [25, 0]
+                Direction     right
+              }
+              Terminal {
+                Type          Port
+                Position      [0, 15]
+                Direction     down
+              }
+              Schematic {
+                Location      [1271, 681; 1745, 814]
+                ShowBrowser   off
+                BrowserWidth  100
+                Component {
+                  Type          Port
+                  Name          "+"
+                  Show          on
+                  Position      [30, 25]
+                  Direction     right
+                  Flipped       off
+                  Parameter {
+                    Variable      "Index"
+                    Value         "1"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Port
+                  Name          "-"
+                  Show          on
+                  Position      [30, 65]
+                  Direction     right
+                  Flipped       off
+                  Parameter {
+                    Variable      "Index"
+                    Value         "2"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Port
+                  Name          "out"
+                  Show          on
+                  Position      [405, 25]
+                  Direction     right
+                  Flipped       on
+                  Parameter {
+                    Variable      "Index"
+                    Value         "3"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Voltmeter
+                  Name          "Vm1"
+                  Show          on
+                  Position      [80, 45]
+                  Direction     up
+                  Flipped       off
+                }
+                Component {
+                  Type          VoltageSource
+                  Name          "V"
+                  Show          on
+                  Position      [355, 45]
+                  Direction     down
+                  Flipped       on
+                }
+                Component {
+                  Type          Port
+                  Name          "gnd"
+                  Show          on
+                  Position      [405, 65]
+                  Direction     right
+                  Flipped       on
+                  Parameter {
+                    Variable      "Index"
+                    Value         "4"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "Width"
+                    Value         "-1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Gain
+                  Name          "Gain"
+                  Show          on
+                  Position      [130, 45]
+                  Direction     right
+                  Flipped       off
+                  Parameter {
+                    Variable      "K"
+                    Value         "A"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "Multiplication"
+                    Value         "1"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          TransferFunction
+                  Name          "Transfer Fcn"
+                  Show          on
+                  Position      [280, 45]
+                  Direction     right
+                  Flipped       off
+                  Parameter {
+                    Variable      "Numerator"
+                    Value         "[1]"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "Denominator"
+                    Value         "[tau 1]"
+                    Show          off
+                  }
+                  Parameter {
+                    Variable      "X0"
+                    Value         "0"
+                    Show          off
+                  }
+                }
+                Component {
+                  Type          Saturation
+                  Name          "Saturation"
+                  Show          on
+                  Position      [195, 45]
+                  Direction     right
+                  Flipped       off
+                  Parameter {
+                    Variable      "UpperLimit"
+                    Value         "Vsat"
+                    Show          on
+                  }
+                  Parameter {
+                    Variable      "LowerLimit"
+                    Value         "0"
+                    Show          on
+                  }
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "+"
+                  SrcTerminal   1
+                  DstComponent  "Vm1"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "-"
+                  SrcTerminal   1
+                  DstComponent  "Vm1"
+                  DstTerminal   2
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Vm1"
+                  SrcTerminal   3
+                  DstComponent  "Gain"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "V"
+                  SrcTerminal   1
+                  DstComponent  "out"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Wire
+                  SrcComponent  "V"
+                  SrcTerminal   2
+                  DstComponent  "gnd"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Transfer Fcn"
+                  SrcTerminal   2
+                  DstComponent  "V"
+                  DstTerminal   3
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Gain"
+                  SrcTerminal   2
+                  DstComponent  "Saturation"
+                  DstTerminal   1
+                }
+                Connection {
+                  Type          Signal
+                  SrcComponent  "Saturation"
+                  SrcTerminal   2
+                  DstComponent  "Transfer Fcn"
+                  DstTerminal   1
+                }
+              }
+            }
+            Component {
+              Type          DCVoltageSource
+              Name          "V_dc2"
+              Show          off
+              Position      [120, 115]
+              Direction     down
+              Flipped       on
+              Parameter {
+                Variable      "V"
+                Value         "Vref"
+                Show          on
+              }
+            }
+            Component {
+              Type          Diode
+              Name          "D1"
+              Show          off
+              Position      [245, 80]
+              Direction     right
+              Flipped       off
+              Parameter {
+                Variable      "Vf"
+                Value         "Vref"
+                Show          on
+              }
+              Parameter {
+                Variable      "Ron"
+                Value         "0"
+                Show          off
+              }
+              Parameter {
+                Variable      "thermal"
+                Value         ""
+                Show          off
+              }
+              Parameter {
+                Variable      "T_init"
+                Value         "0"
+                Show          off
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "Op-Amp1"
+              SrcTerminal   1
+              Points        [120, 90]
+              DstComponent  "V_dc2"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "Op-Amp1"
+              SrcTerminal   3
+              DstComponent  "D1"
+              DstTerminal   2
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "Op-Amp1"
+              SrcTerminal   2
+              DstComponent  "Vref"
+              DstTerminal   1
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "A"
+              SrcTerminal   1
+              Points        [185, 145]
+              Branch {
+                Points        [120, 145]
+                DstComponent  "V_dc2"
+                DstTerminal   2
+              }
+              Branch {
+                DstComponent  "Op-Amp1"
+                DstTerminal   4
+              }
+            }
+            Connection {
+              Type          Wire
+              SrcComponent  "D1"
+              SrcTerminal   1
+              DstComponent  "K"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Cz"
+          SrcTerminal   1
+          Points        [260, 185]
+          Branch {
+            Points        [305, 185; 305, 170]
+            DstComponent  "Sub5"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "TL431"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "R1"
+          SrcTerminal   2
+          Points        [110, 245]
+          Branch {
+            Points        [180, 245]
+            Branch {
+              Points        [180, 185]
+              DstComponent  "Cz"
+              DstTerminal   2
+            }
+            Branch {
+              DstComponent  "TL431"
+              DstTerminal   1
+            }
+          }
+          Branch {
+            DstComponent  "R2"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Rled"
+          SrcTerminal   1
+          Points        [110, 130]
+          Branch {
+            DstComponent  "+"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "R1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "-"
+          SrcTerminal   1
+          Points        [110, 305]
+          Branch {
+            Points        [260, 305]
+            DstComponent  "TL431"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "R2"
+            DstTerminal   2
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Rc1"
+          SrcTerminal   2
+          Points        [380, 130]
+          Branch {
+            Points        [380, 140]
+            Branch {
+              DstComponent  "Sub5"
+              DstTerminal   4
+            }
+            Branch {
+              DstComponent  "Rc2"
+              DstTerminal   1
+            }
+          }
+          Branch {
+            Points        [405, 130]
+            Branch {
+              DstComponent  "C2"
+              DstTerminal   1
+            }
+            Branch {
+              DstComponent  "Vm1"
+              DstTerminal   1
+            }
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Vref"
+          SrcTerminal   1
+          Points        [380, 45]
+          DstComponent  "Rc1"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ground3"
+          SrcTerminal   1
+          Points        [490, 45]
+          DstComponent  "Vref"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Rled"
+          SrcTerminal   2
+          Points        [305, 130; 305, 140]
+          DstComponent  "Sub5"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Sub5"
+          SrcTerminal   3
+          Points        [405, 170]
+          Branch {
+            Points        [440, 170]
+            Branch {
+              DstComponent  "Vm1"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [440, 240; 380, 240]
+              DstComponent  "Rc2"
+              DstTerminal   2
+            }
+          }
+          Branch {
+            DstComponent  "C2"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "Ground2"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Vm1"
+          SrcTerminal   3
+          DstComponent  "Vc"
+          DstTerminal   1
+        }
+        Annotation {
+          Name          "Note: The CTR limit is removed from the optocoupler "
+"\nfor the small signal analysis. Otherwise it introduces\na non-linearity sin"
+"ce the 'steady-state' is not guaranteed \nto be Vc > 0."
+          Position      [185, 40]
+        } 
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   2
+      Points        [230, 205; 230, 135]
+      DstComponent  "Voltage\ncontroller"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "V_dc"
+      SrcTerminal   1
+      DstComponent  "Vo"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Vo"
+      SrcTerminal   1
+      Points        [160, 115]
+      DstComponent  "Voltage\ncontroller"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "pert"
+      SrcTerminal   1
+      DstComponent  "Gain"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Gain"
+      SrcTerminal   2
+      DstComponent  "Vo"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Voltage\ncontroller"
+      SrcTerminal   1
+      DstComponent  "resp"
+      DstTerminal   1
+    }
+    Annotation {
+      Name          "Run the AC Sweep  analysis to obtain the small signal res"
+"ponse, C(s)=Iref(s)/err(s)."
+      Position      [235, 25]
+    } 
+    Annotation {
+      Name          "The inversion is included because Vo(s) is perturbed, not"
+" err(s).\nerr(s)=Vref(s)-Vo(s)"
+      Position      [185, 50]
+    } 
+  }
+  Analysis {
+    Type          ACSweep
+    Name          "AC Sweep"
+    TimeSpan      "0"
+    StartTime     "0"
+    Tolerance     "1e-3"
+    MaxIter       "20"
+    FrequencyRange "[10 10e3]"
+    FrequencyScale "2"
+    AdditionalFreqs "[]"
+    AmplitudeRange "1e-3"
+    NumPoints     "21"
+    Perturbation  "pert"
+    Response      "resp"
+    JacobianPerturbation "1e-6"
+    JacobianCalculation "2"
+    InitCycles    "0"
+  }
+}

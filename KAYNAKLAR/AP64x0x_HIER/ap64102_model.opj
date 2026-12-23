@@ -1,0 +1,212 @@
+(ExpressProject "AP64352_MODEL"
+  (ProjectVersion "19981106")
+  (SoftwareVersion "22.1 S003 (4095733)  [3/19/2023]-[01/18/24]")
+  (ProjectType "Analog or A/D Mixed Mode")
+  (Folder "Design Resources"
+    (Folder "Library"
+      (File ".\generic_blocks.olb"
+        (Type "Schematic Library")))
+    (Allegro Netlist Directory "allegro")
+    (DOCKED "TRUE")
+    (DOCKING_POSITION "59420")
+    (NoModify)
+    (File ".\ap64352_model.dsn"
+      (Type "Schematic Design"))
+    (BuildFileAddedOrDeleted "x")
+    (CompileFileAddedOrDeleted "x")
+    (Display_Online_DRC_Results "FALSE")
+    (RootChangedForceReNetlist "x")
+    (PSPICE_Regenerate_Netlist_Flag "FALSE")
+    (Hier_Subckt_Products "PSpice,PSpice,LVS")
+    (Hier_Subckt_Settings_PSpice_Subckt_Call
+       "X_<RefDes> <PinList> <SubcktName> PARAMS: <ParamList>")
+    (Hier_Subckt_Settings_PSpice_Subckt_Header
+       ".SUBCKT <SubcktName> <PinList> PARAMS: <ParamList>")
+    (Hier_Subckt_Settings_PSpice_Subckt_Trailer ".ENDS <SubcktName>")
+    (Hier_Subckt_Settings_PSpice_Subckt_Call_Param "<Param>=<Value>")
+    (Hier_Subckt_Settings_PSpice_Subckt_Header_Param "<Param>=<Value>")
+    (Hier_Subckt_Settings_PSpice_Subckt_Param_Ref "{<Param>}")
+    (Hier_Subckt_Settings_PSpice_Global_Net_Prefix "$G_")
+    (PSPICE_Make_Dot_Param_Global "FALSE")
+    (Netlist_TAB "4")
+    (PSPICE_Output_File "C:\Users\a001826\Desktop\Ayon_07MAY\lib\AP64352.LIB")
+    (PSPICE_View_Output "TRUE")
+    (PSPICE_Subcircuit_Format "TRUE")
+    (PSPICE_Do_DRC_Markers "FALSE")
+    (PSPICE_Net_Name_Pref "TRUE")
+    (PSPICE_Hier_Format "FALSE")
+    (PSPICE_Hier_Descend "TRUE")
+    (PSPICE_Hier_DoNot_Descend "FALSE")
+    (PSPICE_Alt_Template "PSpiceTemplate"))
+  (Folder "Layout")
+  (Folder "Outputs"
+    (File ".\ap64352_model-pspicefiles\ap64352_startup\ap64352_startup.net"
+      (Type "Report"))
+    (File ".\ap64352_model-pspicefiles\ap64102_startup\ap64102_startup.net"
+      (Type "Report")))
+  (Folder "PSpice Resources"
+    (Folder "Simulation Profiles"
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\ap64352_model-pspicefiles\ap64352_steady\steady.sim"
+        (DisplayName "AP64352_Steady-steady")
+        (Type "PSpice Profile"))
+      (File.PSpice.{09528990-3187-11D2-BC7B-00A0C90CBF91}
+         ".\ap64352_model-pspicefiles\ap64102_startup\trans.sim"
+        (DisplayName "AP64102_STARTUP-TRANS")
+        (Type "PSpice Profile"))
+      (ActiveProfile ".\ap64352_model-pspicefiles\ap64102_startup\trans.sim"))
+    (Folder "Stimulus Files"
+      (Sort User))
+    (Folder "Include Files"
+      (Sort User))
+    (Folder "Model Libraries"
+      (Sort User)
+      (File ".\ap64352.lib"
+        (Type "PSpiceLibrary")
+        (DisplayName ".\ap64352.lib"))))
+  (DefaultLibraryBrowseDirectory "library\PSpice")
+  (Folder "Logs")
+  (PartMRUSelector
+    (VDC
+      (FullPartName "VDC.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_16.2\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (R
+      (FullPartName "R.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (SUBPARAM
+      (FullPartName "SUBPARAM.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\PSPICE\SPECIAL.OLB")
+      (DeviceIndex "0"))
+    (L
+      (FullPartName "L.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (PARAM
+      (FullPartName "PARAM.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\LIBRARY\PSPICE\SPECIAL.OLB")
+      (DeviceIndex "0"))
+    (VPULSE
+      (FullPartName "VPULSE.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\TCLSCRIPTS\CAPPSPICESOURCEAPP\HYBRID\SUPPORTFILES\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (C
+      (FullPartName "C.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (0
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (ABM2/I
+      (FullPartName "ABM2/I.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\PSPICE\ABM.OLB")
+      (DeviceIndex "0"))
+    (ABM2
+      (FullPartName "ABM2.Normal")
+      (LibraryName "C:\CADENCE\SPB_16.2\TOOLS\CAPTURE\LIBRARY\PSPICE\ABM.OLB")
+      (DeviceIndex "0"))
+    (H
+      (FullPartName "H.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (VAC
+      (FullPartName "VAC.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (GND
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (PORTBOTH-R
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (E
+      (FullPartName "E.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_16.2\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (VSIN
+      (FullPartName "VSIN.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\PSPICE\SOURCE.OLB")
+      (DeviceIndex "0"))
+    (G
+      (FullPartName "G.Normal")
+      (LibraryName
+         "Z:\USER_DATA\COMPANYS\AEI\TPS2490\SIMULATION\TPS2490_092109\I2D_LIBRARY\I2DPARTS.OLB")
+      (DeviceIndex "0"))
+    (S
+      (FullPartName "S.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_17.4\TOOLS\CAPTURE\LIBRARY\PSPICE\ANALOG.OLB")
+      (DeviceIndex "0"))
+    (COMP_BASIC_GEN
+      (FullPartName "COMP_BASIC_GEN.Normal")
+      (LibraryName
+         "C:\PSPICE_SUBBLK_LIB_WS\PSPICE_SUBBLK_LIB_DS\PSPICE_SUBBLK_LIB\SB02_SUBBLOCKBASIC\SB0102_COMPARATORS\COMPARATOR_GEN.OLB")
+      (DeviceIndex "0"))
+    (ONE_SHOT
+      (FullPartName "ONE_SHOT.Normal")
+      (LibraryName "Z:\TEMPLATES\PSPICE_TEMPLATES\ONE_SHOT\COMPARATOR_GEN.OLB")
+      (DeviceIndex "0"))
+    (ASYMMETRIC_DELAY
+      (FullPartName "ASYMMETRIC_DELAY.Normal")
+      (LibraryName
+         "C:\CADENCE\SPB_16.2\TOOLS\CAPTURE\LIBRARY\PSPICE\ASYMMETRIC_DELAY.OLB")
+      (DeviceIndex "0"))
+    (SRLATCHRHP_BASIC_GEN
+      (FullPartName "SRLATCHRHP_BASIC_GEN.Normal")
+      (LibraryName
+         "C:\PSPICE_SUBBLK_LIB_WS\PSPICE_SUBBLK_LIB_DS\PSPICE_SUBBLK_LIB\SB02_SUBBLOCKBASIC\SB0101_LOGIC\GATES_GEN.OLB")
+      (DeviceIndex "0"))
+    (SRLATCHRHP_BASIC_NEW
+      (FullPartName "SRLATCHRHP_BASIC_NEW.Normal")
+      (LibraryName
+         "C:\USERS\A001826\DESKTOP\AYON_07MAY\AYON_07MAY\GENERIC_BLOCKS.OLB")
+      (DeviceIndex "0"))
+    (COMPHYS2_BASIC_GEN
+      (FullPartName "COMPHYS2_BASIC_GEN.Normal")
+      (LibraryName
+         "C:\ELABTRANS_WS\IMRAN_REVIEWS\PRANESH\DIODES\AP64352\EXPERMIENTS\PSPICE\GENERIC_BLOCKS.OLB")
+      (DeviceIndex "0"))
+    (AND2_BASIC_GEN
+      (FullPartName "AND2_BASIC_GEN.Normal")
+      (LibraryName
+         "C:\PSPICE_SUBBLK_LIB_WS\PSPICE_SUBBLK_LIB_DS\PSPICE_SUBBLK_LIB\SB02_SUBBLOCKBASIC\SB0101_LOGIC\GATES_GEN.OLB")
+      (DeviceIndex "0")))
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Outputs")
+      (Path "PSpice Resources")
+      (Path "PSpice Resources" "Model Libraries")
+      (Path "PSpice Resources" "Simulation Profiles"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 0 200 0 709"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -1 -1 5 1290 24 727")
+        (Scroll "0 30")
+        (Zoom "100")
+        (Occurrence "/"))
+      (Path
+         "C:\USERS\TU_BUI731\DOCUMENTS\PROJECTS\PSPICE MODEL\AP64102\AP64352_SO-8EP\AP64352_HIER\AP64352_MODEL.DSN")
+      (Schematic "AP64102_STARTUP")
+      (Page "PAGE1")))
+  (MPSSessionName "Tu_Bui731")
+  (LastUsedLibraryBrowseDirectory "C:\Cadence\SPB_17.2\tools\capture\library")
+  (ISPCBBASICLICENSE "false"))
