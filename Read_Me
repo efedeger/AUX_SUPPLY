@@ -1,0 +1,30 @@
+
+# Auxiliary Power Supply (AUX SUPPLY)
+
+Bu proje, AC servo sürücü sistemindeki mikrodenetleyici, analog ölçüm devreleri ve IPM/gate driver birimlerinin beslenmesi için tasarlanmış, çok çıkışlı ve galvanik izolasyonlu bir yardımcı güç kaynağıdır.
+
+Devre, sürücünün 325 VDC barasından beslenen bir flyback dönüştürücü ve iki senkron buck dönüştürücüden oluşmaktadır. Flyback dönüştürücü 5 V çıkışını doğrudan regüle ederken, 3.3 V ve 15 V çıkışları buck dönüştürücüler aracılığıyla elde edilmektedir.
+
+## Elektriksel Özellikler
+
+| Parametre | Değer |
+|---|---|
+| Nominal giriş gerilimi | 325 VDC |
+| Toplam nominal çıkış gücü | 6 W |
+| 3.3 V çıkışı | 606 mA / 2 W / 20 mVpp ripple hedefi |
+| 5 V çıkışı | 400 mA / 2 W / 10 mVpp ripple hedefi |
+| 15 V çıkışı | 133 mA / 2 W / 100 mVpp ripple hedefi |
+| Flyback anahtarlama frekansı | 65 kHz |
+| Flyback çalışma modu | DCM |
+| Buck anahtarlama frekansı | 500 kHz |
+| Flyback kontrolcüsü | UC3844BN |
+| Buck kontrolcüleri | AP64102QSP-13 |
+| Geri besleme | TL431 ve optokuplör |
+| Kompanzasyon | Type-II |
+| 5 V çıkış filtresi | CLC |
+
+3.3 V ve 5 V çıkışları ortak ground referansına sahipken, 15 V çıkışı bağımsız bir ground referansına sahiptir. Regülasyon tamamen analog kapalı çevrim kontrol ile sağlanmakta olup mikrodenetleyici gerektirmemektedir.
+
+## Tasarım Durumu
+
+PLECS simülasyonları, MATLAB Bode analizleri, kompanzasyon optimizasyonu, Altium şematik tasarımı ve PCB yerleşim çalışmaları gerçekleştirilmiştir. Proje, komponent tedariki ve prototip üretimine hazırlık aşamasındadır. Elektriksel performans ve izolasyon güvenliği henüz fiziksel prototip üzerinde doğrulanmamıştır.
